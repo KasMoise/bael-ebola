@@ -2799,10 +2799,11 @@ def load_models():
                 return self.projector(out[:, -1, :]).squeeze(-1)
 
         try:
-            import torch.nn.functional as F
             import torch
             if not hasattr(torch.jit, "script"):
                 torch.jit.script = lambda obj, *args, **kwargs: obj
+            import torch.nn.functional as F
+            import torch
             from torch_geometric.nn import SAGEConv
 
             class EbolaGNN(nn.Module):
